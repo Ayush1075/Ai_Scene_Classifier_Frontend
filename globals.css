@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: #0a0a0f;
+  color: #e2e2f0;
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Noise overlay ─────────────────────────── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 180px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Scan line animation ───────────────────── */
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scanline {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(129, 140, 248, 0.06),
+    rgba(129, 140, 248, 0.12),
+    rgba(129, 140, 248, 0.06),
+    transparent
+  );
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Glow effects ──────────────────────────── */
+.glow-safe    { box-shadow: 0 0 24px rgba(74, 222, 128, 0.15); }
+.glow-caution { box-shadow: 0 0 24px rgba(251, 191, 36, 0.15); }
+.glow-danger  { box-shadow: 0 0 24px rgba(248, 113, 113, 0.15); }
+
+.glow-accent  { box-shadow: 0 0 40px rgba(129, 140, 248, 0.12); }
+
+/* ── Upload drop zone ──────────────────────── */
+.drop-zone {
+  border: 1.5px dashed #252535;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.drop-zone:hover,
+.drop-zone.dragging {
+  border-color: #818cf8;
+  background: rgba(129, 140, 248, 0.04);
+}
+
+/* ── Result cards ──────────────────────────── */
+.result-card {
+  background: #16161f;
+  border: 1px solid #252535;
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
+}
+.result-card:hover {
+  border-color: #3a3a55;
+}
+
+/* ── Progress bar ──────────────────────────── */
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: var(--target-w); }
+}
+.progress-fill {
+  animation: progressFill 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ── Scrollbar ──────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #252535; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a55; }
