@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback, useEffect, type CSSProperties } from "react";
 import { analyzeImage, getImageUrl, getAudioUrl, type AnalysisResult } from "@/lib/api";
 import {
   Upload, AlertTriangle, CheckCircle2, AlertCircle,
@@ -34,7 +34,7 @@ function MetricBar({ label, value, color }: { label: string; value: number; colo
       <div className="h-1.5 bg-border rounded-full overflow-hidden">
         <div
           className={`h-full ${color} rounded-full progress-fill`}
-          style={{ "--target-w": `${value}%` } as React.CSSProperties}
+          style={{ "--target-w": `${value}%` } as CSSProperties}
         />
       </div>
     </div>
